@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<!-- saved from url=(0041)https://rosa-de-san-valentin.netlify.app/ -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;%F0%9F%8C%B9&lt;/text&gt;&lt;/svg&gt;">
+    <title>Valentine Rose🌹</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Valentine Rose🌹_files/css2" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* BLOQUEO DE SELECCIÓN Y HIGHLIGHT EN MÓVILES */
+            -webkit-tap-highlight-color: transparent; /* Elimina cuadro azul al tocar en Android/iOS */
+            user-select: none; /* Evita selección de texto */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        /* Aplicamos la fuente Sour Gummy a toda la web */
+        body {
+            font-family: "Sour Gummy", sans-serif;
+            min-height: 100vh; 
+            width: 100vw;
+            /* Fondo de respaldo por si no carga la imagen */
+            background-color: #feebff; 
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- ESTADO DE PAUSA INICIAL --- */
+        /* Mientras el body tenga la clase 'paused', nada se anima */
+        body.paused * {
+            animation-play-state: paused !important;
+        }
+        /* Excepto la pantalla de inicio y sus elementos */
+        body.paused #splash-screen, 
+        body.paused #splash-screen * {
+            animation-play-state: running !important;
+        }
+
+        /* --- PANTALLA INICIAL (SPLASH SCREEN) --- */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #feebff; /* Mismo color base para transición suave */
+            z-index: 9999; /* Por encima de todo */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out, visibility 1s;
+            cursor: pointer;
+            /* Imagen de fondo opcional también aquí para continuidad visual */
+            background-image: url('assets/back.webp'); 
+            background-position: center;
+            background-size: cover;
+        }
+
+        /* Fondo borroso del splash igual al principal */
+        #splash-screen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+
+        .splash-text {
+            font-family: "Sour Gummy", sans-serif;
+            font-size: 2rem;
+            color: #ff85a2;
+            text-shadow: 2px 2px 0 #fff;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+            padding: 0 20px;
+            animation: floatText 3s ease-in-out infinite;
+        }
+
+        .splash-btn-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .splash-rose-emoji {
+            font-size: 80px;
+            line-height: 1;
+            cursor: pointer;
+            /* Animación de latido y resplandor */
+            animation: heartbeatGlow 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5));
+            transition: transform 0.2s;
+        }
+
+        .splash-rose-emoji:active {
+            transform: scale(0.9);
+        }
+
+        @keyframes heartbeatGlow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.3)); }
+            50% { transform: scale(1.2); filter: drop-shadow(0 0 25px rgba(255, 20, 147, 0.8)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.3)); }
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .splash-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* --- NUEVO FONDO CON IMAGEN Y BLUR --- */
+        #bg-image {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1; /* Detrás de todo */
+            /* Ruta de la imagen solicitada */
+            background-image: url('assets/back.webp'); 
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            /* Efecto Blur */
+            filter: blur(8px); 
+            -webkit-filter: blur(8px);
+            /* Capa oscura opcional para que se lea mejor el texto */
+            box-shadow: inset 0 0 0 1000px rgba(255, 255, 255, 0.2);
+        }
+
+        #particles-container {
+            position: fixed; 
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 105, 180, 0.3);
+            border-radius: 50%;
+            filter: blur(15px);
+            bottom: -200px;
+            animation: move-particles linear infinite;
+        }
+
+        @keyframes move-particles {
+            from { transform: translateY(0); }
+            to { transform: translateY(-120vh); }
+        }
+
+        .scene-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            width: 100%;
+            padding-top: 10vh;
+        }
+
+        /* --- ESTILO DEL TÍTULO SUPERIOR (ACTUALIZADO) --- */
+        .text {
+            position: relative;
+            font-family: "Sour Gummy", sans-serif;
+            font-weight: 800; 
+            color: #ff85a2;
+            text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(255, 133, 162, 0.3);
+            font-size: clamp(3rem, 8vw, 5rem); 
+            animation: fadeInText 3s ease-in 2.5s forwards;
+            opacity: 0;
+            z-index: 20;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        #rose-petals-fall-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .falling-rose-petal {
+            position: absolute;
+            background: #d52d58;
+            width: 60px; height: 75px;
+            border-radius: 15px 50%;
+            opacity: 0.9;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+        .falling-rose-petal.fall-left { animation: petalFallLeft 12s linear forwards; }
+        .falling-rose-petal.fall-right { animation: petalFallRight 12s linear forwards; }
+
+        /* --- ESTILOS DE LA ROSA (INTACTOS) --- */
+        .rose {
+            position: relative;
+            width: 300px;
+            height: 500px;
+            z-index: 10;
+            animation: grow 3s cubic-bezier(0.4, 0, 0.2, 1) forwards, 
+                       swayTheWholeRose 8s ease-in-out infinite 3.2s;
+            transform-origin: bottom;
+            clip-path: inset(100% 0 0 0);
+            flex-shrink: 0; 
+            margin-bottom: 50px; 
+        }
+        
+        .petals {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            animation: gentleSway 6s ease-in-out infinite 3.5s;
+            transform-origin: bottom center;
+            z-index: 10;
+        }
+        
+        .petals > div { position: absolute; background: #d52d58; width: 60px; height: 80px; transition: all 0.5s ease-out; }
+        .petals > div:nth-child(1) { border-radius: 10px; box-shadow: 0 0 20px rgba(245, 148, 184, 0.6); left: calc(50% - 30px); top: 40px; background: #d52d58; z-index: 3; animation: bloom-center 2s ease-out 1.5s forwards, glowing 2.5s ease-in-out infinite 2s; }
+        .petals > div:nth-child(2), .petals > div:nth-child(4) { background: #b81b43; left: calc(50% - 50px); border-radius: 0 30px 0 30px; transform-origin: bottom right; }
+        .petals > div:nth-child(3), .petals > div:nth-child(5) { background: #b81b43; left: calc(50% - 10px); border-radius: 30px 0 30px 0; transform-origin: bottom left; }
+        .petals > div:nth-child(2) { top: 45px; height: 85px; z-index: 5; animation: bloom2 3s ease-in-out 1.7s forwards, glowing 2.5s ease-in-out infinite 2.2s; }
+        .petals > div:nth-child(3) { top: 45px; height: 85px; z-index: 5; animation: bloom3 3s ease-in-out 1.7s forwards, glowing 2.5s ease-in-out infinite 2.2s; }
+        .petals > div:nth-child(4) { top: 45px; height: 90px; z-index: 4; animation: bloom4 3s ease-in-out 1.9s forwards, glowing 2.5s ease-in-out infinite 2.4s; }
+        .petals > div:nth-child(5) { top: 45px; height: 90px; z-index: 4; animation: bloom5 3s ease-in-out 1.9s forwards, glowing 2.5s ease-in-out infinite 2.4s; }
+        .petals > div:nth-child(6) { top: 40px; height: 85px; z-index: 2; animation: bloom6 3s ease-in-out 2.1s forwards, glowing 2.5s ease-in-out infinite 2.6s; background: #c9204b; left: calc(50% - 40px); border-radius: 0 20px 0 20px; transform-origin: bottom right; }
+        .petals > div:nth-child(7) { top: 40px; height: 85px; z-index: 2; animation: bloom7 3s ease-in-out 2.1s forwards, glowing 2.5s ease-in-out infinite 2.6s; background: #c9204b; left: calc(50% - 20px); border-radius: 20px 0 20px 0; transform-origin: bottom left; }
+        
+        .calyx {
+            position: absolute;
+            top: 109px;
+            left: calc(50% - 5px);
+            transform: translateX(-50%);
+            z-index: 15;
+        }
+        .calyx > div { position: absolute; width: 25px; height: 55px; background: linear-gradient(to top, #054c05, #228b22); transform-origin: bottom center; clip-path: polygon(50% 0%, 100% 70%, 75% 100%, 25% 100%, 0% 70%); box-shadow: 0 0 5px rgba(0,0,0,0.3); }
+        .calyx > div:nth-child(1) { transform: rotate(-60deg); left: -22px; top: -5px; }
+        .calyx > div:nth-child(2) { transform: rotate(-20deg); left: -12px; }
+        .calyx > div:nth-child(3) { transform: rotate(18deg); left: 2px; }
+        .calyx > div:nth-child(4) { transform: rotate(55deg); left: 12px; top: -5px; }
+
+        .stem-bundle {
+            position: absolute;
+            width: 100%; height: 100%;
+            bottom: 0; left: 0;
+            z-index: 4;
+        }
+        .stem { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 10px; height: calc(100% - 120px); background: #054c05; border-radius: 0 0 50px 50px; }
+        .leaves > div:nth-child(1) { position: absolute; width: 40px; height: 70px; border-radius: 5px 40px 20px 40px; background: #054c05; transform-origin: bottom; transform: rotate(-30deg); top: 265px; left: calc(51% - 40px); box-shadow: inset 5px 5px #066406; }
+        .leaves > div:nth-child(2) { position: absolute; width: 40px; height: 70px; border-radius: 40px 0 40px 20px; background: #054c05; transform-origin: bottom; transform: rotate(30deg); top: 220px; left: 48%; box-shadow: inset -5px 5px #066406; }
+        .thorns > div { position: absolute; width: 0; height: 0; }
+        .thorns > div:nth-child(odd) { border: 5px solid transparent; border-left: 5px solid #054c05; left: calc(50% + 5px); }
+        .thorns > div:nth-child(even) { border: 5px solid transparent; border-right: 5px solid #054c05; left: calc(50% - 15px); }
+        .thorns > div:nth-child(1) { top: 300px; }
+        .thorns > div:nth-child(2) { top: 250px; }
+        
+        /* --- Keyframes Rosa --- */
+        @keyframes grow { 
+            0% { clip-path: inset(100% 0 0 0); opacity: 0; transform: translateY(50px); } 
+            70% { opacity: 1; } 
+            100% { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes fadeInText { to { opacity: 1; } }
+        @keyframes bloom-center { from { transform: scale(0.5); } to { transform: scale(1); } }
+        @keyframes bloom2 { 100% { transform: rotate(-25deg); } }
+        @keyframes bloom3 { 100% { transform: rotate(25deg); } }
+        @keyframes bloom4 { 100% { transform: rotate(-15deg); } }
+        @keyframes bloom5 { 100% { transform: rotate(15deg); } }
+        @keyframes bloom6 { 100% { transform: rotate(-10deg); } }
+        @keyframes bloom7 { 100% { transform: rotate(10deg); } }
+        @keyframes glowing { 50% { background: #e6426d; box-shadow: 0 0 30px rgba(245, 148, 184, 0.8); } }
+        @keyframes gentleSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2deg); } }
+        
+        @keyframes swayTheWholeRose {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(0) rotate(4deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(0) rotate(-4deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes petalFallLeft { 0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; } 50%  { transform: translateY(50vh) rotate(180deg) translateX(-10vw); } 100% { transform: translateY(110vh) rotate(360deg) translateX(-15vw); opacity: 0; } }
+        @keyframes petalFallRight { 0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; } 50%  { transform: translateY(50vh) rotate(-180deg) translateX(10vw); } 100% { transform: translateY(110vh) rotate(-360deg) translateX(15vw); opacity: 0; } }
+        
+        /* --- ESTILOS DEL RECUADRO --- */
+        
+        .valentine-container {
+            font-family: "Sour Gummy", sans-serif;
+            background-color: rgba(255, 255, 255, 0.311);
+            border-radius: 20px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(246, 68, 95, 0.3);
+            position: relative;
+            width: 90%;
+            max-width: 500px;
+            margin: 0 auto 50px auto; 
+            border: 2px solid #ff677e;
+            z-index: 20; 
+            animation: bounceIn 1s ease-out 3s forwards; 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .valentine-container::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 2px dashed #ff2243;
+            border-radius: 24px;
+            pointer-events: none;
+        }
+
+        .valentine-title {
+            font-family: "Sour Gummy", sans-serif;
+            font-weight: 800; 
+            color: #ff85a2;
+            margin-bottom: 0.5em;
+            font-size: 2rem;
+            text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(255, 133, 162, 0.3);
+            text-align: center;
+        }
+
+        .message-background {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 5px solid #ffb6c1;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .message-background::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.5);
+            z-index: -1;
+            border-radius: 10px;
+        }
+
+        .message-text {
+            font-family: "Sour Gummy", sans-serif;
+            font-weight: 400; 
+            color: #4a4a4a;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .image-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid #ffb6c1;
+            font-size: 0;
+            line-height: 0;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            display: block;
+        }
+        
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 600px) {
+            .rose { width: 250px; height: 400px; }
+            .petals > div { width: 50px; height: 70px; }
+            
+            .petals > div:nth-child(1) { top: 20px; }
+            .petals > div:nth-child(2), 
+            .petals > div:nth-child(3),
+            .petals > div:nth-child(4),
+            .petals > div:nth-child(5) { top: 25px; }
+            .petals > div:nth-child(6),
+            .petals > div:nth-child(7) { top: 20px; }
+
+            .calyx { top: 88px; }
+            .stem-bundle .stem { height: calc(100% - 100px); }
+            .stem-bundle .leaves > div:nth-child(1) { top: 180px; }
+            .stem-bundle .leaves > div:nth-child(2) { top: 160px; }
+            .stem-bundle .thorns > div:nth-child(1) { top: 220px; }
+            .stem-bundle .thorns > div:nth-child(2) { top: 190px; }
+            
+            .valentine-title { font-size: 1.5rem; }
+            .image-container { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body class="">
+    
+    <div id="splash-screen" class="splash-hidden" style="display: none;">
+        <div class="splash-text">Toca para abrir...</div>
+        <div class="splash-btn-container">
+            <div class="splash-rose-emoji">🌹</div>
+        </div>
+    </div>
+
+    
+    <audio id="bg-music" src="assets/sound.mp3" loop=""></audio>
+
+    
+    <div id="bg-image"></div>
+    
+    <div id="particles-container"><div class="particle" style="width: 169.34px; height: 169.34px; left: 21.8904vw; animation: 7.39999s linear -8.52913s infinite normal none running move-particles;"></div><div class="particle" style="width: 62.1671px; height: 62.1671px; left: 15.0553vw; animation: 6.64035s linear -2.00483s infinite normal none running move-particles;"></div><div class="particle" style="width: 101.932px; height: 101.932px; left: 30.7305vw; animation: 9.06193s linear -0.951488s infinite normal none running move-particles;"></div><div class="particle" style="width: 129.374px; height: 129.374px; left: 60.7616vw; animation: 12.6314s linear -8.77334s infinite normal none running move-particles;"></div><div class="particle" style="width: 147.331px; height: 147.331px; left: 3.39754vw; animation: 11.826s linear -3.03632s infinite normal none running move-particles;"></div><div class="particle" style="width: 81.5489px; height: 81.5489px; left: 54.2311vw; animation: 11.6336s linear -3.08577s infinite normal none running move-particles;"></div><div class="particle" style="width: 103.574px; height: 103.574px; left: 0.615919vw; animation: 12.0373s linear -0.944357s infinite normal none running move-particles;"></div><div class="particle" style="width: 193.049px; height: 193.049px; left: 95.9114vw; animation: 11.1105s linear -9.80721s infinite normal none running move-particles;"></div><div class="particle" style="width: 152.365px; height: 152.365px; left: 64.5817vw; animation: 5.65362s linear -7.5679s infinite normal none running move-particles;"></div><div class="particle" style="width: 179.796px; height: 179.796px; left: 61.0924vw; animation: 6.05325s linear -0.609106s infinite normal none running move-particles;"></div><div class="particle" style="width: 89.9584px; height: 89.9584px; left: 39.6962vw; animation: 6.41402s linear -5.2463s infinite normal none running move-particles;"></div><div class="particle" style="width: 91.6425px; height: 91.6425px; left: 68.2525vw; animation: 7.44668s linear -2.07683s infinite normal none running move-particles;"></div><div class="particle" style="width: 142.031px; height: 142.031px; left: 11.2295vw; animation: 7.42624s linear -2.11843s infinite normal none running move-particles;"></div><div class="particle" style="width: 193.426px; height: 193.426px; left: 83.877vw; animation: 11.2885s linear -6.07648s infinite normal none running move-particles;"></div><div class="particle" style="width: 100.103px; height: 100.103px; left: 42.6293vw; animation: 11.1476s linear -5.74068s infinite normal none running move-particles;"></div><div class="particle" style="width: 67.5813px; height: 67.5813px; left: 99.1974vw; animation: 11.1294s linear -7.27949s infinite normal none running move-particles;"></div><div class="particle" style="width: 52.7161px; height: 52.7161px; left: 92.902vw; animation: 9.03549s linear -9.38841s infinite normal none running move-particles;"></div><div class="particle" style="width: 50.6284px; height: 50.6284px; left: 9.24957vw; animation: 8.63471s linear -0.595579s infinite normal none running move-particles;"></div><div class="particle" style="width: 92.2936px; height: 92.2936px; left: 81.4061vw; animation: 12.4215s linear -8.71271s infinite normal none running move-particles;"></div><div class="particle" style="width: 72.1036px; height: 72.1036px; left: 74.2766vw; animation: 7.09814s linear -7.48741s infinite normal none running move-particles;"></div><div class="particle" style="width: 138.365px; height: 138.365px; left: 80.7734vw; animation: 5.55882s linear -5.17981s infinite normal none running move-particles;"></div><div class="particle" style="width: 79.7105px; height: 79.7105px; left: 8.209vw; animation: 9.55585s linear -8.11464s infinite normal none running move-particles;"></div><div class="particle" style="width: 157.315px; height: 157.315px; left: 60.1434vw; animation: 5.39151s linear -9.34489s infinite normal none running move-particles;"></div><div class="particle" style="width: 186.258px; height: 186.258px; left: 11.5563vw; animation: 9.39773s linear -9.13944s infinite normal none running move-particles;"></div><div class="particle" style="width: 166.635px; height: 166.635px; left: 18.2867vw; animation: 9.0151s linear -2.38446s infinite normal none running move-particles;"></div><div class="particle" style="width: 193.567px; height: 193.567px; left: 15.5533vw; animation: 11.0601s linear -6.83261s infinite normal none running move-particles;"></div><div class="particle" style="width: 184.74px; height: 184.74px; left: 27.2329vw; animation: 11.2524s linear -3.16053s infinite normal none running move-particles;"></div><div class="particle" style="width: 75.678px; height: 75.678px; left: 29.7044vw; animation: 8.10041s linear -9.79941s infinite normal none running move-particles;"></div><div class="particle" style="width: 156.493px; height: 156.493px; left: 67.6251vw; animation: 10.3026s linear -9.13795s infinite normal none running move-particles;"></div><div class="particle" style="width: 99.3871px; height: 99.3871px; left: 94.8923vw; animation: 5.67741s linear -7.13447s infinite normal none running move-particles;"></div><div class="particle" style="width: 97.6549px; height: 97.6549px; left: 63.7717vw; animation: 11.9283s linear -3.25298s infinite normal none running move-particles;"></div><div class="particle" style="width: 192.839px; height: 192.839px; left: 89.9246vw; animation: 8.62506s linear -0.292214s infinite normal none running move-particles;"></div><div class="particle" style="width: 122.009px; height: 122.009px; left: 95.3067vw; animation: 12.7505s linear -9.2814s infinite normal none running move-particles;"></div><div class="particle" style="width: 151.723px; height: 151.723px; left: 58.9759vw; animation: 12.2259s linear -1.82717s infinite normal none running move-particles;"></div><div class="particle" style="width: 153.458px; height: 153.458px; left: 29.8277vw; animation: 10.651s linear -0.962552s infinite normal none running move-particles;"></div><div class="particle" style="width: 113.195px; height: 113.195px; left: 53.8997vw; animation: 8.75381s linear -7.45908s infinite normal none running move-particles;"></div><div class="particle" style="width: 128.21px; height: 128.21px; left: 65.8317vw; animation: 8.8471s linear -6.9759s infinite normal none running move-particles;"></div><div class="particle" style="width: 141.375px; height: 141.375px; left: 55.1927vw; animation: 8.92987s linear -6.8487s infinite normal none running move-particles;"></div><div class="particle" style="width: 189.363px; height: 189.363px; left: 87.6427vw; animation: 8.58556s linear -8.11313s infinite normal none running move-particles;"></div><div class="particle" style="width: 177.816px; height: 177.816px; left: 80.7554vw; animation: 11.5517s linear -6.05726s infinite normal none running move-particles;"></div></div>
+    <div id="rose-petals-fall-container"><div class="falling-rose-petal fall-left" style="left: 959.387px; top: -5.86615px;"></div><div class="falling-rose-petal fall-right" style="left: 965.602px; top: -8.73561px;"></div><div class="falling-rose-petal fall-left" style="left: 947.343px; top: -12.4531px;"></div></div>
+    
+    <div class="scene-container">
+        
+        <div class="text">Feliz San Valentín♥️</div>
+        
+        <div class="rose">
+            <div class="petals">
+                <div></div> <div></div> <div></div>
+                <div></div> <div></div> <div></div> <div></div>
+            </div>
+            <div class="calyx">
+                <div></div> <div></div> <div></div> <div></div>
+            </div>
+            <div class="stem-bundle">
+                <div class="stem"></div>
+                <div class="leaves">
+                    <div></div> <div></div>
+                </div>
+                <div class="thorns">
+                    <div></div> <div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="valentine-container">
+            <h1 class="valentine-title">TE QUIERO MUCHO MI CORAZON DE MELON 💕</h1>
+            
+            <div class="message-text">
+                En este San Valentín quiero recordarte lo increíblemente hermosa que eres, no solo por fuera, sino por todo lo que llevas en el corazón. 
+                Tu sonrisa ilumina mis días, tu forma de ser hace que todo sea más especial tu eres es uno de los regalos más grandes que tengo en mi vida.
+                Gracias por estar conmigo siempre, en los momentos buenos y en los no tan buenos. Gracias por escucharme, por apoyarme, por hacerme reír cuando más lo necesito.
+                Eres luz, eres fuerza, eres ternura, y mereces todo lo bonito que existe en este mundo. 💕
+                Feliz San Valentín, gracias por ser tú y por quedarte en mi vida. 💖✨
+                <br><br>
+            </div>
+           
+            
+        </div>
+    </div>
+
+<audio id="musica" loop>
+    <source src="until.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("click", function() {
+    document.getElementById("musica").play();
+}, { once: true });
+</script>
+
+
+
+</body></html>
